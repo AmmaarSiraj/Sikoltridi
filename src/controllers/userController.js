@@ -49,7 +49,7 @@ const loginUser = async (req, res) => {
 const ajukanAkun = async (req, res) => {
   console.log("🔥 Menerima request pengajuan akun:", req.body);
 
-  const { username, password } = req.body;
+  const { username, password, nama_lengkap, jabatan, nip_nik } = req.body;
   const level = "user";
 
   if (!username || !password) {
@@ -61,8 +61,8 @@ const ajukanAkun = async (req, res) => {
   try {
     console.log("➡ Menjalankan INSERT ke database...");
     const insertSql =
-      "INSERT INTO pengajuan_akun (username, password, level) VALUES (?, ?, ?)";
-    const [result] = await db.query(insertSql, [username, password, level]); // ✅ PAKAI AWAIT
+      "INSERT INTO pengajuan_akun (username, password, level, nama_lengkap, jabatan, nip_nik) VALUES (?, ?, ?, ?, ?, ?)";
+    const [result] = await db.query(insertSql, [username, password, level, nama_lengkap, jabatan, nip_nik]); // ✅ PAKAI AWAIT
 
     console.log("✅ Data berhasil masuk:", result);
     return res.status(201).json({ msg: "Pengajuan akun berhasil disimpan!" });
